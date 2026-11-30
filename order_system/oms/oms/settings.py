@@ -20,8 +20,18 @@ STATIC_URL = "static/"
 # Destino: pasta gerada pelo collectstatic (não versionada)
 STATIC_ROOT = BASE_DIR / "staticfiles"
 # Origens: ficheiros estáticos do projeto, editados em desenvolvimento
+SASS_PROCESSOR_ROOT = BASE_DIR / "scss"
+
 STATICFILES_DIRS = [
     BASE_DIR / "static",
+    BASE_DIR / "node_modules/bootstrap/dist",
+    SASS_PROCESSOR_ROOT,
+]
+
+STATICFILES_FINDERS = [
+    "django.contrib.staticfiles.finders.FileSystemFinder",
+    "django.contrib.staticfiles.finders.AppDirectoriesFinder",
+    "sass_processor.finders.CssFinder",
 ]
 
 # Quick-start development settings - unsuitable for production
@@ -35,7 +45,6 @@ DEBUG = os.environ.get("DEBUG", "0") == "1"
 
 ALLOWED_HOSTS = os.environ["ALLOWED_HOSTS"].split(",")
 
-
 # Application definition
 
 INSTALLED_APPS = [
@@ -45,6 +54,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'sass_processor',
     'shop.apps.ShopConfig',
     "shop.products.apps.ProductsConfig"
 ]

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %} Produtos{% endblock %}
+{% block content %}
+<h1>Produtos</h1>
+<ul class="list-group">
+  {% for product in products %}
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    {{ product.name }}
+    <span class="badge bg-secondary">{{ product.price }} EUR</span>
+  </li>
+  {% empty %}
+  <li class="list-group-item">Não existem produtos.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

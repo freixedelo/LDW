@@ -4,8 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{% block title %} OMS{% endblock %}</title>
+    {% load static %} {% load sass_tags %}
   </head>
   <body>
+    {% include "partials/header.html" %}
     <main class="container py-4">{% block content %}{% endblock %}</main>
+    {% include "partials/footer.html" %} {% block extra_js %} {% endblock %}
+    <link rel="stylesheet" href="{% sass_src 'bootstrap.scss' %} " />
+    <script src="{% static 'js/bootstrap.bundle.js' %} "></script>
   </body>
 </html>

@@ -1,3 +1,7 @@
-from django.shortcuts import render
+from django.views.generic import TemplateView
+from .models import Product
 
-# Create your views here.
+class ProductListView(TemplateView):
+    template_name = "products/product_list.html"
+
+    products = Product.objects.select_related("category")
